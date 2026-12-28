@@ -95,5 +95,14 @@ describe('Database Persistence, Verified Islamic Content & Arabic RTL Utilities'
     expect(formatDurationCountdown(10 * 60 * 1000, 'ar')).toBe('١٠:٠٠');
     expect(formatDurationCountdown(10 * 60 * 1000, 'en')).toBe('10:00');
   });
+
+  it('handles repeated database close and shutdown queries safely without throwing out-of-memory error', async () => {
+    const db = await createSakinahDatabase(null);
+    const repo = new SakinahRepository(db);
+    db.close();
+    expect(() => db.close()).not.toThrow();
+    expect(() => db.save()).not.toThrow();
+    expect(() => repo.getSettings()).not.toThrow();
+  });
 });
 

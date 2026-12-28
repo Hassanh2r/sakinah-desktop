@@ -110,12 +110,19 @@ export class PrayerScheduler {
   }
 
   stop(): void {
+    const wasRunning = this.isRunning;
     if (this.timer) {
       clearInterval(this.timer);
       this.timer = null;
     }
     this.isRunning = false;
-    this.repo.setMetaValue('scheduler_last_active', this.nowProvider().toISOString());
+    if (wasRunning) {
+      try {
+        this.repo.setMetaValue('scheduler_last_active', this.nowProvider().toISOString());
+      } catch {
+        // Ignore if database is already shutting down
+      }
+    }
   }
 
   /**

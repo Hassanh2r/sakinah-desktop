@@ -26,6 +26,7 @@ export class SakinahRepository {
 
   // ==================== SETTINGS ====================
   getSettings(): AppSettings {
+    if (this.db.isClosed()) return { ...DEFAULT_SETTINGS };
     const row = this.db.orm
       .select()
       .from(s.settingsTable)

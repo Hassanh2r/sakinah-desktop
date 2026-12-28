@@ -15,6 +15,7 @@ export interface SakinahDB {
   sql: SqlJsDatabase;
   orm: SQLJsDatabase<typeof schema>;
   dbPath: string | null;
+  isClosed: () => boolean;
   save: () => void;
   close: () => void;
 }
@@ -218,9 +219,10 @@ export async function createSakinahDatabase(dbPath: string | null): Promise<Saki
 
   sqlDb.run(MIGRATION_SQL);
   const orm = drizzle(sqlDb, { schema });
+  let closed = false;
 
   const save = () => {
-    if (!dbPath) return;
+    if (!dbPath || closed) return;
     fs.mkdirSync(path.dirname(dbPath), { recursive: true });
     const data = sqlDb.export();
     const tmpPath = `${dbPath}.tmp`;
@@ -344,9 +346,12 @@ export async function createSakinahDatabase(dbPath: string | null): Promise<Saki
     sql: sqlDb,
     orm,
     dbPath,
+    isClosed: () => closed,
     save,
     close: () => {
+      if (closed) return;
       save();
+      closed = true;
       sqlDb.close();
     },
   };

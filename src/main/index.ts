@@ -19,6 +19,7 @@ const devServerUrl = isDev && process.env.VITE_DEV_SERVER_URL ? process.env.VITE
 
 let mainWindow: BrowserWindow | null = null;
 let isQuitting = false;
+let hasCleanedUp = false;
 let db: SakinahDB | null = null;
 let repo: SakinahRepository | null = null;
 let scheduler: PrayerScheduler | null = null;
@@ -98,8 +99,9 @@ function createMainWindow(): BrowserWindow {
 
   // Closing the main window minimizes to Windows System Tray unless user clicks Exit
   win.on('close', (event) => {
+    if (isQuitting || hasCleanedUp || db?.isClosed()) return;
     const minimizeToTray = repo?.getSettings().minimizeToTray ?? true;
-    if (!isQuitting && minimizeToTray) {
+    if (minimizeToTray) {
       event.preventDefault();
       win.hide();
     }
@@ -465,13 +467,22 @@ if (!gotLock) {
 
   app.on('before-quit', () => {
     isQuitting = true;
+    if (hasCleanedUp) return;
+    hasCleanedUp = true;
+
+    // 1. Stop scheduler & tray FIRST while DB is still open
     scheduler?.stop();
     takeoverManager?.close();
     trayManager?.destroy();
-    db?.close();
+
+    // 2. Destroy main window before closing DB so window 'close' handlers never query closed SQLite
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.destroy();
+      mainWindow = null;
     }
+
+    // 3. Flush and close SQLite database last
+    db?.close();
   });
 
   app.on('window-all-closed', () => {
