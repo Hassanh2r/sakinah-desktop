@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate icons & verify offline assets
+        run: |
+          npm run build:icon
+          npm run fetch:assets
+
+      - name: TypeScript typecheck
+        run: npm run typecheck
+
+      - name: Run automated tests (Vitest)
+        run: npm test
+
+      - name: Build renderer & Electron main/preload
+        run: npm run build
+

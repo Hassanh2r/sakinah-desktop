@@ -1,0 +1,486 @@
+export interface EgyptCityEntry {
+  id: string;
+  nameAr: string;
+  nameEn: string;
+  districts?: Array<{
+    id: string;
+    nameAr: string;
+    nameEn: string;
+    lat: number;
+    lng: number;
+  }>;
+  lat: number;
+  lng: number;
+}
+
+export interface EgyptGovernorate {
+  id: string;
+  nameAr: string;
+  nameEn: string;
+  cities: EgyptCityEntry[];
+}
+
+/**
+ * Complete coordinates database for all 27 Egyptian Governorates,
+ * their major cities, centers (مراكز), and districts (أحياء).
+ * Timezone: Africa/Cairo.
+ */
+export const EGYPT_GOVERNORATES: EgyptGovernorate[] = [
+  {
+    id: 'cairo',
+    nameAr: 'القاهرة',
+    nameEn: 'Cairo',
+    cities: [
+      {
+        id: 'cairo-central',
+        nameAr: 'مدينة القاهرة',
+        nameEn: 'Cairo City',
+        lat: 30.0444,
+        lng: 31.2357,
+        districts: [
+          { id: 'nasr-city', nameAr: 'مدينة نصر', nameEn: 'Nasr City', lat: 30.0511, lng: 31.3656 },
+          { id: 'heliopolis', nameAr: 'مصر الجديدة', nameEn: 'Heliopolis', lat: 30.0875, lng: 31.3242 },
+          { id: 'maadi', nameAr: 'المعادي', nameEn: 'Maadi', lat: 29.9602, lng: 31.2569 },
+          { id: 'new-cairo', nameAr: 'القاهرة الجديدة (التجمع)', nameEn: 'New Cairo', lat: 30.0074, lng: 31.4913 },
+          { id: 'shubra', nameAr: 'شبرا', nameEn: 'Shubra', lat: 30.0806, lng: 31.2452 },
+          { id: 'zamalek', nameAr: 'الزمالك', nameEn: 'Zamalek', lat: 30.0609, lng: 31.2197 },
+          { id: 'mokattam', nameAr: 'المقطم', nameEn: 'Mokattam', lat: 30.0138, lng: 31.2981 },
+          { id: 'ein-shams', nameAr: 'عين شمس', nameEn: 'Ain Shams', lat: 30.1306, lng: 31.3186 },
+        ],
+      },
+      { id: 'helwan', nameAr: 'حلوان', nameEn: 'Helwan', lat: 29.8414, lng: 31.3342 },
+      { id: 'el-shorouk', nameAr: 'مدينة الشروق', nameEn: 'El Shorouk', lat: 30.1218, lng: 31.606 },
+      { id: 'badr-city', nameAr: 'مدينة بدر', nameEn: 'Badr City', lat: 30.1356, lng: 31.715 },
+      { id: 'new-admin-capital', nameAr: 'العاصمة الإدارية الجديدة', nameEn: 'New Administrative Capital', lat: 30.0131, lng: 31.7375 },
+    ],
+  },
+  {
+    id: 'giza',
+    nameAr: 'الجيزة',
+    nameEn: 'Giza',
+    cities: [
+      {
+        id: 'giza-city',
+        nameAr: 'مدينة الجيزة',
+        nameEn: 'Giza City',
+        lat: 30.0131,
+        lng: 31.2089,
+        districts: [
+          { id: 'dokki', nameAr: 'الدقي', nameEn: 'Dokki', lat: 30.0385, lng: 31.2121 },
+          { id: 'mohandessin', nameAr: 'المهندسين', nameEn: 'Mohandessin', lat: 30.0566, lng: 31.2001 },
+          { id: 'haram', nameAr: 'الهرم', nameEn: 'Al Haram', lat: 29.995, lng: 31.1583 },
+          { id: 'faisal', nameAr: 'فيصل', nameEn: 'Faisal', lat: 30.0056, lng: 31.1695 },
+          { id: 'imbaba', nameAr: 'إمبابة', nameEn: 'Imbaba', lat: 30.0759, lng: 31.2071 },
+        ],
+      },
+      { id: '6th-october', nameAr: 'السادس من أكتوبر', nameEn: '6th of October City', lat: 29.9285, lng: 30.9188 },
+      { id: 'sheikh-zayed', nameAr: 'الشيخ زايد', nameEn: 'Sheikh Zayed City', lat: 30.0389, lng: 30.9765 },
+      { id: 'badrashin', nameAr: 'البدرشين', nameEn: 'El Badrashein', lat: 29.8528, lng: 31.2735 },
+      { id: 'atfih', nameAr: 'أطفيح', nameEn: 'Atfih', lat: 29.4092, lng: 31.2505 },
+      { id: 'el-ayyat', nameAr: 'العياط', nameEn: 'El Ayyat', lat: 29.6197, lng: 31.2575 },
+      { id: 'bahariya', nameAr: 'الواحات البحرية', nameEn: 'Bahariya Oasis', lat: 28.3522, lng: 28.8641 },
+    ],
+  },
+  {
+    id: 'alexandria',
+    nameAr: 'الإسكندرية',
+    nameEn: 'Alexandria',
+    cities: [
+      {
+        id: 'alex-central',
+        nameAr: 'مدينة الإسكندرية',
+        nameEn: 'Alexandria City',
+        lat: 31.2001,
+        lng: 29.9187,
+        districts: [
+          { id: 'smouha', nameAr: 'سموحة', nameEn: 'Smouha', lat: 31.2156, lng: 29.9553 },
+          { id: 'sidi-gaber', nameAr: 'سيدي جابر', nameEn: 'Sidi Gaber', lat: 31.2248, lng: 29.9422 },
+          { id: 'montaza', nameAr: 'المنتزه', nameEn: 'Montaza', lat: 31.2892, lng: 30.0178 },
+          { id: 'miami', nameAr: 'ميامي', nameEn: 'Miami', lat: 31.2678, lng: 29.9922 },
+          { id: 'agami', nameAr: 'العجمي', nameEn: 'Agami', lat: 31.1167, lng: 29.7833 },
+          { id: 'amreya', nameAr: 'العامرية', nameEn: 'El Amreya', lat: 31.0167, lng: 29.8 },
+        ],
+      },
+      { id: 'borg-el-arab', nameAr: 'برج العرب', nameEn: 'Borg El Arab', lat: 30.8442, lng: 29.5469 },
+    ],
+  },
+  {
+    id: 'qalyubia',
+    nameAr: 'القليوبية',
+    nameEn: 'Qalyubia',
+    cities: [
+      { id: 'banha', nameAr: 'بنها', nameEn: 'Banha', lat: 30.466, lng: 31.1848 },
+      { id: 'shubra-el-kheima', nameAr: 'شبرا الخيمة', nameEn: 'Shubra El Kheima', lat: 30.1286, lng: 31.2422 },
+      { id: 'qalyub', nameAr: 'قليوب', nameEn: 'Qalyub', lat: 30.1792, lng: 31.2056 },
+      { id: 'obour', nameAr: 'العبور', nameEn: 'Obour City', lat: 30.2283, lng: 31.4799 },
+      { id: 'khanka', nameAr: 'الخانكة', nameEn: 'El Khanka', lat: 30.2108, lng: 31.3681 },
+      { id: 'shibin-el-qanatir', nameAr: 'شبين القناطر', nameEn: 'Shibin El Qanater', lat: 30.3125, lng: 31.3208 },
+      { id: 'toukh', nameAr: 'طوخ', nameEn: 'Toukh', lat: 30.3539, lng: 31.2014 },
+      { id: 'qanatir', nameAr: 'القناطر الخيرية', nameEn: 'El Qanater El Khayreya', lat: 30.1931, lng: 31.1372 },
+    ],
+  },
+  {
+    id: 'sharqia',
+    nameAr: 'الشرقية',
+    nameEn: 'Sharqia',
+    cities: [
+      { id: 'zagazig', nameAr: 'الزقازيق', nameEn: 'Zagazig', lat: 30.5877, lng: 31.502 },
+      { id: '10th-ramadan', nameAr: 'العاشر من رمضان', nameEn: '10th of Ramadan City', lat: 30.2966, lng: 31.7418 },
+      { id: 'bilbeis', nameAr: 'بلبيس', nameEn: 'Bilbeis', lat: 30.4204, lng: 31.5622 },
+      { id: 'minya-el-qamh', nameAr: 'منيا القمح', nameEn: 'Minya El Qamh', lat: 30.5142, lng: 31.3497 },
+      { id: 'faqous', nameAr: 'فاقوس', nameEn: 'Faqous', lat: 30.7294, lng: 31.7975 },
+      { id: 'abu-hammad', nameAr: 'أبو حماد', nameEn: 'Abu Hammad', lat: 30.5333, lng: 31.6667 },
+      { id: 'hehya', nameAr: 'ههيا', nameEn: 'Hehya', lat: 30.6686, lng: 31.5906 },
+      { id: 'kafr-saqr', nameAr: 'كفر صقر', nameEn: 'Kafr Saqr', lat: 30.7953, lng: 31.6247 },
+      { id: 'salheya', nameAr: 'الصالحية الجديدة', nameEn: 'New Salhia', lat: 30.6486, lng: 31.8639 },
+    ],
+  },
+  {
+    id: 'dakahlia',
+    nameAr: 'الدقهلية',
+    nameEn: 'Dakahlia',
+    cities: [
+      { id: 'mansoura', nameAr: 'المنصورة', nameEn: 'Mansoura', lat: 31.0409, lng: 31.3785 },
+      { id: 'talkha', nameAr: 'طلخا', nameEn: 'Talkha', lat: 31.0539, lng: 31.3779 },
+      { id: 'mit-ghamr', nameAr: 'ميت غمر', nameEn: 'Mit Ghamr', lat: 30.7192, lng: 31.2628 },
+      { id: 'sinbillawin', nameAr: 'السنبلاوين', nameEn: 'El Senbellawein', lat: 30.8833, lng: 31.4667 },
+      { id: 'belqas', nameAr: 'بلقاس', nameEn: 'Belqas', lat: 31.2144, lng: 31.3578 },
+      { id: 'dekernes', nameAr: 'دكرنس', nameEn: 'Dekernes', lat: 31.0894, lng: 31.5947 },
+      { id: 'manzala', nameAr: 'المنزلة', nameEn: 'El Manzala', lat: 31.1581, lng: 31.9369 },
+      { id: 'aga', nameAr: 'أجا', nameEn: 'Aga', lat: 30.9416, lng: 31.2904 },
+      { id: 'shirbin', nameAr: 'شربين', nameEn: 'Sherbin', lat: 31.1969, lng: 31.5244 },
+    ],
+  },
+  {
+    id: 'gharbia',
+    nameAr: 'الغربية',
+    nameEn: 'Gharbia',
+    cities: [
+      { id: 'tanta', nameAr: 'طنطا', nameEn: 'Tanta', lat: 30.7865, lng: 31.0004 },
+      { id: 'mahalla', nameAr: 'المحلة الكبرى', nameEn: 'El Mahalla El Kubra', lat: 30.9706, lng: 31.1669 },
+      { id: 'kafr-el-zayat', nameAr: 'كفر الزيات', nameEn: 'Kafr El Zayat', lat: 30.8249, lng: 30.8184 },
+      { id: 'zifta', nameAr: 'زفتى', nameEn: 'Zifta', lat: 30.7142, lng: 31.2444 },
+      { id: 'samannoud', nameAr: 'سمنود', nameEn: 'Samanoud', lat: 30.9622, lng: 31.2428 },
+      { id: 'santa', nameAr: 'السنطة', nameEn: 'El Santa', lat: 30.7478, lng: 31.1303 },
+      { id: 'basyoun', nameAr: 'بسيون', nameEn: 'Basyoun', lat: 30.9392, lng: 30.8128 },
+      { id: 'qotour', nameAr: 'قطور', nameEn: 'Qotour', lat: 30.9708, lng: 30.9553 },
+    ],
+  },
+  {
+    id: 'monufia',
+    nameAr: 'المنوفية',
+    nameEn: 'Monufia',
+    cities: [
+      { id: 'shibin-el-kom', nameAr: 'شبين الكوم', nameEn: 'Shibin El Kom', lat: 30.5503, lng: 31.0106 },
+      { id: 'menouf', nameAr: 'منوف', nameEn: 'Menouf', lat: 30.466, lng: 30.932 },
+      { id: 'ashmoun', nameAr: 'أشمون', nameEn: 'Ashmoun', lat: 30.2974, lng: 30.9765 },
+      { id: 'sadat-city', nameAr: 'مدينة السادات', nameEn: 'Sadat City', lat: 30.3622, lng: 30.5175 },
+      { id: 'quesna', nameAr: 'قويسنا', nameEn: 'Quesna', lat: 30.5648, lng: 31.1578 },
+      { id: 'bagour', nameAr: 'الباجور', nameEn: 'El Bagour', lat: 30.4292, lng: 31.0339 },
+      { id: 'tala', nameAr: 'تلا', nameEn: 'Tala', lat: 30.6806, lng: 30.9428 },
+      { id: 'shohada', nameAr: 'الشهداء', nameEn: 'El Shohada', lat: 30.5956, lng: 30.8992 },
+    ],
+  },
+  {
+    id: 'beheira',
+    nameAr: 'البحيرة',
+    nameEn: 'Beheira',
+    cities: [
+      { id: 'damanhur', nameAr: 'دمنهور', nameEn: 'Damanhur', lat: 31.0341, lng: 30.4682 },
+      { id: 'kafr-el-dawwar', nameAr: 'كفر الدوار', nameEn: 'Kafr El Dawwar', lat: 31.1339, lng: 30.1297 },
+      { id: 'rashid', nameAr: 'رشيد', nameEn: 'Rashid (Rosetta)', lat: 31.4044, lng: 30.4164 },
+      { id: 'edku', nameAr: 'إدكو', nameEn: 'Edku', lat: 31.3072, lng: 30.2981 },
+      { id: 'abu-hummus', nameAr: 'أبو حمص', nameEn: 'Abu Hummus', lat: 31.1003, lng: 30.3125 },
+      { id: 'kom-hamada', nameAr: 'كوم حمادة', nameEn: 'Kom Hamada', lat: 30.7611, lng: 30.6997 },
+      { id: 'itay-el-barud', nameAr: 'إيتاي البارود', nameEn: 'Itay El Barud', lat: 30.8861, lng: 30.6644 },
+      { id: 'wadi-el-natrun', nameAr: 'وادي النطرون', nameEn: 'Wadi El Natrun', lat: 30.3822, lng: 30.3447 },
+      { id: 'nubaria', nameAr: 'النوبارية الجديدة', nameEn: 'New Nubaria', lat: 30.6667, lng: 30.0667 },
+    ],
+  },
+  {
+    id: 'kafr-el-sheikh',
+    nameAr: 'كفر الشيخ',
+    nameEn: 'Kafr El Sheikh',
+    cities: [
+      { id: 'kafr-el-sheikh-city', nameAr: 'مدينة كفر الشيخ', nameEn: 'Kafr El Sheikh City', lat: 31.1107, lng: 30.9388 },
+      { id: 'desouk', nameAr: 'دسوق', nameEn: 'Desouk', lat: 31.1326, lng: 30.6478 },
+      { id: 'fuwwah', nameAr: 'فوه', nameEn: 'Fuwwah', lat: 31.2036, lng: 30.5492 },
+      { id: 'baltim', nameAr: 'بلطيم', nameEn: 'Baltim', lat: 31.5542, lng: 31.0911 },
+      { id: 'biyla', nameAr: 'بيلا', nameEn: 'Biyla', lat: 31.1753, lng: 31.2211 },
+      { id: 'hamoul', nameAr: 'الحامول', nameEn: 'El Hamoul', lat: 31.3114, lng: 31.1475 },
+      { id: 'sidi-salim', nameAr: 'سيدي سالم', nameEn: 'Sidi Salim', lat: 31.2714, lng: 30.7858 },
+      { id: 'qallin', nameAr: 'قلين', nameEn: 'Qallin', lat: 31.0458, lng: 30.8556 },
+    ],
+  },
+  {
+    id: 'damietta',
+    nameAr: 'دمياط',
+    nameEn: 'Damietta',
+    cities: [
+      { id: 'damietta-city', nameAr: 'مدينة دمياط', nameEn: 'Damietta City', lat: 31.4175, lng: 31.8144 },
+      { id: 'new-damietta', nameAr: 'دمياط الجديدة', nameEn: 'New Damietta', lat: 31.4333, lng: 31.6667 },
+      { id: 'ras-el-bar', nameAr: 'رأس البر', nameEn: 'Ras El Bar', lat: 31.5133, lng: 31.8294 },
+      { id: 'faraskur', nameAr: 'فارسكور', nameEn: 'Faraskur', lat: 31.3298, lng: 31.7151 },
+      { id: 'kafr-saad', nameAr: 'كفر سعد', nameEn: 'Kafr Saad', lat: 31.3556, lng: 31.6856 },
+      { id: 'zarqa', nameAr: 'الزرقا', nameEn: 'El Zarqa', lat: 31.2089, lng: 31.6353 },
+    ],
+  },
+  {
+    id: 'port-said',
+    nameAr: 'بورسعيد',
+    nameEn: 'Port Said',
+    cities: [
+      {
+        id: 'port-said-city',
+        nameAr: 'مدينة بورسعيد',
+        nameEn: 'Port Said City',
+        lat: 31.2653,
+        lng: 32.3019,
+        districts: [
+          { id: 'sharq', nameAr: 'حي الشرق', nameEn: 'Al Sharq', lat: 31.267, lng: 32.309 },
+          { id: 'arab', nameAr: 'حي العرب', nameEn: 'Al Arab', lat: 31.263, lng: 32.297 },
+          { id: 'manakh', nameAr: 'حي المناخ', nameEn: 'Al Manakh', lat: 31.265, lng: 32.283 },
+          { id: 'zohour', nameAr: 'حي الزهور', nameEn: 'Al Zohour', lat: 31.258, lng: 32.268 },
+        ],
+      },
+      { id: 'port-fuad', nameAr: 'بورفؤاد', nameEn: 'Port Fuad', lat: 31.2494, lng: 32.3236 },
+    ],
+  },
+  {
+    id: 'ismailia',
+    nameAr: 'الإسماعيلية',
+    nameEn: 'Ismailia',
+    cities: [
+      { id: 'ismailia-city', nameAr: 'مدينة الإسماعيلية', nameEn: 'Ismailia City', lat: 30.5965, lng: 32.2715 },
+      { id: 'fayed', nameAr: 'فايد', nameEn: 'Fayed', lat: 30.3256, lng: 32.3014 },
+      { id: 'qantara-west', nameAr: 'القنطرة غرب', nameEn: 'El Qantara West', lat: 30.8519, lng: 32.3097 },
+      { id: 'qantara-east', nameAr: 'القنطرة شرق', nameEn: 'El Qantara East', lat: 30.8522, lng: 32.3331 },
+      { id: 'tall-el-kebir', nameAr: 'التل الكبير', nameEn: 'El Tal El Kebir', lat: 30.5444, lng: 31.7867 },
+      { id: 'abu-suweir', nameAr: 'أبو صوير', nameEn: 'Abu Suweir', lat: 30.5736, lng: 32.1044 },
+    ],
+  },
+  {
+    id: 'suez',
+    nameAr: 'السويس',
+    nameEn: 'Suez',
+    cities: [
+      {
+        id: 'suez-city',
+        nameAr: 'مدينة السويس',
+        nameEn: 'Suez City',
+        lat: 29.9668,
+        lng: 32.5498,
+        districts: [
+          { id: 'arbaeen', nameAr: 'الأربعين', nameEn: 'Al Arbaeen', lat: 29.974, lng: 32.536 },
+          { id: 'faisal-suez', nameAr: 'فيصل', nameEn: 'Faisal', lat: 29.998, lng: 32.517 },
+          { id: 'ataqa', nameAr: 'عتاقة', nameEn: 'Ataqa', lat: 29.95, lng: 32.45 },
+        ],
+      },
+      { id: 'ain-sokhna', nameAr: 'العين السخنة', nameEn: 'Ain Sokhna', lat: 29.6002, lng: 32.3167 },
+    ],
+  },
+  {
+    id: 'north-sinai',
+    nameAr: 'شمال سيناء',
+    nameEn: 'North Sinai',
+    cities: [
+      { id: 'arish', nameAr: 'العريش', nameEn: 'Arish', lat: 31.1321, lng: 33.8033 },
+      { id: 'sheikh-zuweid', nameAr: 'الشيخ زويد', nameEn: 'Sheikh Zuweid', lat: 31.2119, lng: 34.1106 },
+      { id: 'rafah', nameAr: 'رفح', nameEn: 'Rafah', lat: 31.2811, lng: 34.2414 },
+      { id: 'bir-el-abd', nameAr: 'بئر العبد', nameEn: 'Bir El Abd', lat: 31.0189, lng: 33.0103 },
+      { id: 'hasana', nameAr: 'الحسنة', nameEn: 'El Hasana', lat: 30.4614, lng: 33.7769 },
+      { id: 'nakhl', nameAr: 'نخل', nameEn: 'Nakhl', lat: 29.9114, lng: 33.7453 },
+    ],
+  },
+  {
+    id: 'south-sinai',
+    nameAr: 'جنوب سيناء',
+    nameEn: 'South Sinai',
+    cities: [
+      { id: 'el-tor', nameAr: 'الطور', nameEn: 'El Tor', lat: 28.2417, lng: 33.6222 },
+      { id: 'sharm-el-sheikh', nameAr: 'شرم الشيخ', nameEn: 'Sharm El Sheikh', lat: 27.9158, lng: 34.33 },
+      { id: 'dahab', nameAr: 'دهب', nameEn: 'Dahab', lat: 28.5091, lng: 34.5136 },
+      { id: 'nuweiba', nameAr: 'نويبع', nameEn: 'Nuweiba', lat: 29.0468, lng: 34.6634 },
+      { id: 'taba', nameAr: 'طابا', nameEn: 'Taba', lat: 29.4925, lng: 34.8969 },
+      { id: 'saint-catherine', nameAr: 'سانت كاترين', nameEn: 'Saint Catherine', lat: 28.5619, lng: 33.9494 },
+      { id: 'ras-sidr', nameAr: 'رأس سدر', nameEn: 'Ras Sidr', lat: 29.5881, lng: 32.7169 },
+      { id: 'abu-zenima', nameAr: 'أبو زنيمة', nameEn: 'Abu Zenima', lat: 29.0511, lng: 33.1039 },
+    ],
+  },
+  {
+    id: 'beni-suef',
+    nameAr: 'بني سويف',
+    nameEn: 'Beni Suef',
+    cities: [
+      { id: 'beni-suef-city', nameAr: 'مدينة بني سويف', nameEn: 'Beni Suef City', lat: 29.0661, lng: 31.0994 },
+      { id: 'new-beni-suef', nameAr: 'بني سويف الجديدة', nameEn: 'New Beni Suef', lat: 29.0419, lng: 31.1194 },
+      { id: 'wasta', nameAr: 'الواسطى', nameEn: 'El Wasta', lat: 29.3378, lng: 31.2056 },
+      { id: 'nasser', nameAr: 'ناصر (بوش)', nameEn: 'Nasser', lat: 29.1422, lng: 31.1258 },
+      { id: 'beba', nameAr: 'ببا', nameEn: 'Beba', lat: 28.9228, lng: 30.9853 },
+      { id: 'fashn', nameAr: 'الفشن', nameEn: 'El Fashn', lat: 28.8242, lng: 30.8994 },
+      { id: 'ihnasya', nameAr: 'إهناسيا', nameEn: 'Ihnasya', lat: 29.0856, lng: 30.935 },
+      { id: 'sumusta', nameAr: 'سمسطا', nameEn: 'Sumusta', lat: 28.9189, lng: 30.855 },
+    ],
+  },
+  {
+    id: 'fayoum',
+    nameAr: 'الفيوم',
+    nameEn: 'Fayoum',
+    cities: [
+      { id: 'fayoum-city', nameAr: 'مدينة الفيوم', nameEn: 'Fayoum City', lat: 29.3084, lng: 30.8428 },
+      { id: 'sinnuris', nameAr: 'سنورس', nameEn: 'Sinnuris', lat: 29.4086, lng: 30.8658 },
+      { id: 'ibshaway', nameAr: 'إبشواي', nameEn: 'Ibshaway', lat: 29.3589, lng: 30.6806 },
+      { id: 'tamiya', nameAr: 'طامية', nameEn: 'Tamiya', lat: 29.4764, lng: 30.9611 },
+      { id: 'etsa', nameAr: 'إطسا', nameEn: 'Etsa', lat: 29.2375, lng: 30.7894 },
+      { id: 'yousef-el-seddik', nameAr: 'يوسف الصديق', nameEn: 'Yousef El Seddik', lat: 29.3733, lng: 30.5697 },
+    ],
+  },
+  {
+    id: 'minya',
+    nameAr: 'المنيا',
+    nameEn: 'Minya',
+    cities: [
+      { id: 'minya-city', nameAr: 'مدينة المنيا', nameEn: 'Minya City', lat: 28.0871, lng: 30.7618 },
+      { id: 'new-minya', nameAr: 'المنيا الجديدة', nameEn: 'New Minya', lat: 28.0956, lng: 30.8225 },
+      { id: 'mallawi', nameAr: 'ملوي', nameEn: 'Mallawi', lat: 27.7314, lng: 30.8417 },
+      { id: 'samalut', nameAr: 'سمالوط', nameEn: 'Samalut', lat: 28.3122, lng: 30.7101 },
+      { id: 'beni-mazar', nameAr: 'بني مزار', nameEn: 'Beni Mazar', lat: 28.4962, lng: 30.8029 },
+      { id: 'maghagha', nameAr: 'مغاغة', nameEn: 'Maghagha', lat: 28.6483, lng: 30.8422 },
+      { id: 'abu-qurqas', nameAr: 'أبو قرقاص', nameEn: 'Abu Qurqas', lat: 27.9312, lng: 30.8384 },
+      { id: 'deir-mawas', nameAr: 'دير مواس', nameEn: 'Deir Mawas', lat: 27.6414, lng: 30.8489 },
+      { id: 'matai', nameAr: 'مطاي', nameEn: 'Matai', lat: 28.419, lng: 30.7792 },
+    ],
+  },
+  {
+    id: 'assiut',
+    nameAr: 'أسيوط',
+    nameEn: 'Assiut',
+    cities: [
+      { id: 'assiut-city', nameAr: 'مدينة أسيوط', nameEn: 'Assiut City', lat: 27.1809, lng: 31.1837 },
+      { id: 'new-assiut', nameAr: 'أسيوط الجديدة', nameEn: 'New Assiut', lat: 27.2725, lng: 31.2981 },
+      { id: 'dairut', nameAr: 'ديروط', nameEn: 'Dairut', lat: 27.556, lng: 30.8076 },
+      { id: 'qusiya', nameAr: 'القوصية', nameEn: 'El Qusiya', lat: 27.4402, lng: 30.8184 },
+      { id: 'manfalut', nameAr: 'منفلوط', nameEn: 'Manfalut', lat: 27.3104, lng: 30.9701 },
+      { id: 'abnub', nameAr: 'أبنوب', nameEn: 'Abnub', lat: 27.2696, lng: 31.1511 },
+      { id: 'abu-tig', nameAr: 'أبو تيج', nameEn: 'Abu Tig', lat: 27.0441, lng: 31.319 },
+      { id: 'sedfa', nameAr: 'صدفا', nameEn: 'Sedfa', lat: 26.9522, lng: 31.3689 },
+      { id: 'badari', nameAr: 'البداري', nameEn: 'El Badari', lat: 26.9926, lng: 31.4155 },
+    ],
+  },
+  {
+    id: 'sohag',
+    nameAr: 'سوهاج',
+    nameEn: 'Sohag',
+    cities: [
+      { id: 'sohag-city', nameAr: 'مدينة سوهاج', nameEn: 'Sohag City', lat: 26.5569, lng: 31.6948 },
+      { id: 'akhmim', nameAr: 'أخميم', nameEn: 'Akhmim', lat: 26.5622, lng: 31.745 },
+      { id: 'girga', nameAr: 'جرجا', nameEn: 'Girga', lat: 26.3383, lng: 31.8916 },
+      { id: 'tahta', nameAr: 'طهطا', nameEn: 'Tahta', lat: 26.7693, lng: 31.5021 },
+      { id: 'tema', nameAr: 'طما', nameEn: 'Tema', lat: 26.9158, lng: 31.4394 },
+      { id: 'baliyana', nameAr: 'البلينا', nameEn: 'El Balyana', lat: 26.2356, lng: 31.9994 },
+      { id: 'maragha', nameAr: 'المراغة', nameEn: 'El Maragha', lat: 26.6989, lng: 31.6019 },
+      { id: 'juhayna', nameAr: 'جهينة', nameEn: 'Juhayna', lat: 26.6732, lng: 31.4976 },
+      { id: 'dar-el-salam', nameAr: 'دار السلام', nameEn: 'Dar El Salam', lat: 26.265, lng: 32.0478 },
+    ],
+  },
+  {
+    id: 'qena',
+    nameAr: 'قنا',
+    nameEn: 'Qena',
+    cities: [
+      { id: 'qena-city', nameAr: 'مدينة قنا', nameEn: 'Qena City', lat: 26.1551, lng: 32.716 },
+      { id: 'nag-hammadi', nameAr: 'نجع حمادي', nameEn: 'Nag Hammadi', lat: 26.0495, lng: 32.2414 },
+      { id: 'qus', nameAr: 'قوص', nameEn: 'Qus', lat: 25.9141, lng: 32.7636 },
+      { id: 'dishna', nameAr: 'دشنا', nameEn: 'Dishna', lat: 26.1247, lng: 32.476 },
+      { id: 'abu-tesht', nameAr: 'أبو تشت', nameEn: 'Abu Tesht', lat: 26.1153, lng: 32.1194 },
+      { id: 'farshut', nameAr: 'فرشوط', nameEn: 'Farshut', lat: 26.0549, lng: 32.1633 },
+      { id: 'naqada', nameAr: 'نقادة', nameEn: 'Naqada', lat: 25.9014, lng: 32.7242 },
+      { id: 'qift', nameAr: 'قفط', nameEn: 'Qift', lat: 25.9972, lng: 32.8158 },
+    ],
+  },
+  {
+    id: 'luxor',
+    nameAr: 'الأقصر',
+    nameEn: 'Luxor',
+    cities: [
+      { id: 'luxor-city', nameAr: 'مدينة الأقصر', nameEn: 'Luxor City', lat: 25.6872, lng: 32.6396 },
+      { id: 'esna', nameAr: 'إسنا', nameEn: 'Esna', lat: 25.2934, lng: 32.554 },
+      { id: 'armant', nameAr: 'أرمنت', nameEn: 'Armant', lat: 25.6228, lng: 32.5364 },
+      { id: 'qurna', nameAr: 'القرنة', nameEn: 'El Qurna', lat: 25.7303, lng: 32.6164 },
+      { id: 'tod', nameAr: 'الطود', nameEn: 'El Tod', lat: 25.5819, lng: 32.5311 },
+      { id: 'bayadiya', nameAr: 'البياضية', nameEn: 'El Bayadiya', lat: 25.6542, lng: 32.6289 },
+    ],
+  },
+  {
+    id: 'aswan',
+    nameAr: 'أسوان',
+    nameEn: 'Aswan',
+    cities: [
+      { id: 'aswan-city', nameAr: 'مدينة أسوان', nameEn: 'Aswan City', lat: 24.0889, lng: 32.8998 },
+      { id: 'kom-ombo', nameAr: 'كوم أمبو', nameEn: 'Kom Ombo', lat: 24.476, lng: 32.9463 },
+      { id: 'edfu', nameAr: 'إدفو', nameEn: 'Edfu', lat: 24.9781, lng: 32.8758 },
+      { id: 'daraw', nameAr: 'دراو', nameEn: 'Daraw', lat: 24.4008, lng: 32.9228 },
+      { id: 'nasr-el-nuba', nameAr: 'نصر النوبة', nameEn: 'Nasr El Nuba', lat: 24.4628, lng: 32.9897 },
+      { id: 'abu-simbel', nameAr: 'أبو سمبل', nameEn: 'Abu Simbel', lat: 22.346, lng: 31.6156 },
+    ],
+  },
+  {
+    id: 'red-sea',
+    nameAr: 'البحر الأحمر',
+    nameEn: 'Red Sea',
+    cities: [
+      { id: 'hurghada', nameAr: 'الغردقة', nameEn: 'Hurghada', lat: 27.2579, lng: 33.8116 },
+      { id: 'safaga', nameAr: 'سفاجا', nameEn: 'Safaga', lat: 26.7491, lng: 33.9365 },
+      { id: 'el-quseir', nameAr: 'القصير', nameEn: 'El Quseir', lat: 26.1043, lng: 34.2779 },
+      { id: 'marsa-alam', nameAr: 'مرسى علم', nameEn: 'Marsa Alam', lat: 25.0676, lng: 34.879 },
+      { id: 'ras-gharib', nameAr: 'رأس غارب', nameEn: 'Ras Gharib', lat: 28.3583, lng: 33.0775 },
+      { id: 'shalateen', nameAr: 'شلاتين', nameEn: 'Shalateen', lat: 23.1333, lng: 35.5833 },
+      { id: 'halayeb', nameAr: 'حلايب', nameEn: 'Halayeb', lat: 22.2225, lng: 36.6478 },
+    ],
+  },
+  {
+    id: 'new-valley',
+    nameAr: 'الوادي الجديد',
+    nameEn: 'New Valley',
+    cities: [
+      { id: 'kharga', nameAr: 'الخارجة', nameEn: 'El Kharga', lat: 25.439, lng: 30.5586 },
+      { id: 'dakhla', nameAr: 'الداخلة (موط)', nameEn: 'El Dakhla (Mut)', lat: 25.495, lng: 28.9833 },
+      { id: 'farafra', nameAr: 'الفرافرة', nameEn: 'El Farafra', lat: 27.0567, lng: 27.9698 },
+      { id: 'baris', nameAr: 'باريس', nameEn: 'Baris', lat: 24.6561, lng: 30.5972 },
+      { id: 'balat', nameAr: 'بلاط', nameEn: 'Balat', lat: 25.5656, lng: 29.2669 },
+    ],
+  },
+  {
+    id: 'matrouh',
+    nameAr: 'مطروح',
+    nameEn: 'Matrouh',
+    cities: [
+      { id: 'marsa-matrouh', nameAr: 'مرسى مطروح', nameEn: 'Marsa Matrouh', lat: 31.3543, lng: 27.2373 },
+      { id: 'siwa', nameAr: 'واحة سيوة', nameEn: 'Siwa Oasis', lat: 29.2032, lng: 25.5195 },
+      { id: 'el-alamein', nameAr: 'العلمين', nameEn: 'El Alamein', lat: 30.8301, lng: 28.955 },
+      { id: 'el-hammam', nameAr: 'الحمام', nameEn: 'El Hammam', lat: 30.8419, lng: 29.3941 },
+      { id: 'dabaa', nameAr: 'الضبعة', nameEn: 'El Dabaa', lat: 31.0289, lng: 28.4369 },
+      { id: 'sidi-barrani', nameAr: 'سيدي براني', nameEn: 'Sidi Barrani', lat: 31.6108, lng: 25.9255 },
+      { id: 'sallum', nameAr: 'السلوم', nameEn: 'Sallum', lat: 31.5536, lng: 25.1583 },
+    ],
+  },
+];
+
+export const DEFAULT_EGYPT_LOCATION = {
+  id: 'egypt-cairo-central',
+  nameAr: 'القاهرة، مصر',
+  nameEn: 'Cairo, Egypt',
+  countryCode: 'EG',
+  countryNameAr: 'مصر',
+  countryNameEn: 'Egypt',
+  governorateAr: 'القاهرة',
+  governorateEn: 'Cairo',
+  cityAr: 'مدينة القاهرة',
+  cityEn: 'Cairo City',
+  latitude: 30.0444,
+  longitude: 31.2357,
+  timezone: 'Africa/Cairo',
+  source: 'egypt_db' as const,
+  isActive: true,
+};
+

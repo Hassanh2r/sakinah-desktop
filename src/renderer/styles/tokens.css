@@ -1,0 +1,104 @@
+/* ==========================================================================
+   SAKINAH 3-Tier Design System Tokens (Primitive -> Semantic -> Component)
+   Inspired by Linear, Notion, macOS Craft, and Islamic Geometric Architecture
+   ========================================================================== */
+
+:root {
+  /* Tier 1: Primitive Palette */
+  --emerald-950: #062119;
+  --emerald-900: #0b3d2e;
+  --emerald-800: #0f513d;
+  --emerald-700: #146c52;
+  --emerald-600: #1d8a69;
+  --emerald-500: #2bb088;
+  --emerald-300: #6ad1b2;
+
+  --obsidian-950: #090d0c;
+  --obsidian-900: #0e1412;
+  --obsidian-850: #121a17;
+  --obsidian-800: #17211e;
+  --obsidian-700: #1f2d28;
+  --obsidian-600: #2c3d37;
+
+  --ivory-50: #faf7f0;
+  --ivory-100: #f4efe4;
+  --ivory-200: #e8e0cf;
+  --ivory-300: #d8ccb6;
+
+  --gold-700: #9e7b2c;
+  --gold-500: #c8a24a;
+  --gold-400: #dfbe6f;
+  --gold-200: #f2dfac;
+
+  /* Tier 2: Semantic Tokens — Light Mode */
+  --bg-canvas: #f8f5ee;
+  --bg-surface: #ffffff;
+  --bg-elevated: #fdfcf9;
+  --bg-subtle: #f1ebe0;
+  --border-subtle: rgba(15, 81, 61, 0.12);
+  --border-strong: rgba(15, 81, 61, 0.24);
+
+  --text-primary: #121b18;
+  --text-secondary: #4a5b55;
+  --text-muted: #768881;
+
+  --accent-primary: #0f513d;
+  --accent-hover: #146c52;
+  --accent-soft: rgba(15, 81, 61, 0.1);
+  --accent-fg: #faf7f0;
+
+  --gold-primary: #a9832f;
+  --gold-soft: rgba(200, 162, 74, 0.15);
+  --gold-muted: #8a6c27;
+
+  --shadow-card: 0 1px 2px rgba(10, 22, 18, 0.05), 0 8px 24px rgba(10, 22, 18, 0.04);
+  --shadow-elevated: 0 12px 32px rgba(10, 22, 18, 0.09);
+  --shadow-glow: 0 0 36px rgba(15, 81, 61, 0.14);
+}
+
+.dark {
+  /* Tier 2: Semantic Tokens — Dark Mode (Default) */
+  --bg-canvas: #0b100e;
+  --bg-surface: #121a17;
+  --bg-elevated: #17221e;
+  --bg-subtle: #1c2824;
+  --border-subtle: rgba(200, 162, 74, 0.13);
+  --border-strong: rgba(200, 162, 74, 0.28);
+
+  --text-primary: #f4efe4;
+  --text-secondary: #a5b6af;
+  --text-muted: #6f827a;
+
+  --accent-primary: #1a8364;
+  --accent-hover: #219e79;
+  --accent-soft: rgba(26, 131, 100, 0.16);
+  --accent-fg: #faf7f0;
+
+  --gold-primary: #d4af59;
+  --gold-soft: rgba(212, 175, 89, 0.14);
+  --gold-muted: #a88940;
+
+  --shadow-card: 0 1px 1px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 42px rgba(26, 131, 100, 0.2);
+}
+
+/* Accent Theme Overrides */
+[data-accent='gold'] {
+  --accent-primary: #b88e33;
+  --accent-hover: #cfa343;
+  --accent-soft: rgba(200, 162, 74, 0.18);
+}
+
+[data-accent='teal'] {
+  --accent-primary: #0f766e;
+  --accent-hover: #149188;
+  --accent-soft: rgba(20, 145, 136, 0.16);
+}
+
+[data-accent='sapphire'] {
+  --accent-primary: #1e4e79;
+  --accent-hover: #27649a;
+  --accent-soft: rgba(39, 100, 154, 0.18);
+}
+

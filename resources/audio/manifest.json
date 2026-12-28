@@ -1,0 +1,50 @@
+[
+  {
+    "id": "makkah",
+    "file": "adhan-makkah.mp3",
+    "nameAr": "أذان الحرم المكي (علي أحمد ملا)",
+    "nameEn": "Makkah Al-Haram (Ali Ahmad Mulla)",
+    "isFajr": false,
+    "sourceName": "Ali_Ibn_Ahmad_Mala_1_-_Al_Haram_Al_Maki_(علي_بن_أحمد_ملا_-_الحرم_المكي).mp3"
+  },
+  {
+    "id": "madinah",
+    "file": "adhan-madinah.mp3",
+    "nameAr": "أذان المسجد النبوي",
+    "nameEn": "Madinah (Al-Nabawi)",
+    "isFajr": false,
+    "sourceName": "Adhan_Al_Haram_Al_Madani_-_Al_Madinah_1_(أذان_الحرم_المدني_-_المدينة_المنورة).mp3"
+  },
+  {
+    "id": "alafasy",
+    "file": "adhan-alafasy.mp3",
+    "nameAr": "مشاري راشد العفاسي",
+    "nameEn": "Mishary Rashid Alafasy",
+    "isFajr": false,
+    "sourceName": "Mishary_Al_Afasy_-_HQ_(مشاري_العفاسي).mp3"
+  },
+  {
+    "id": "egypt",
+    "file": "adhan-egypt.mp3",
+    "nameAr": "أذان مصر (عبد الباسط / رفعت)",
+    "nameEn": "Egypt Classic Adhan",
+    "isFajr": false,
+    "sourceName": "Abdulah_Al_Dahbe_-_Egypt_(عبدالله_الذهبي_-_مصر).mp3"
+  },
+  {
+    "id": "fajr",
+    "file": "adhan-fajr.mp3",
+    "nameAr": "أذان الفجر (الصلاة خير من النوم)",
+    "nameEn": "Fajr Adhan Special",
+    "isFajr": true,
+    "sourceName": "Abdulbasit_Abdusamad_6_-_Fajr_Egypt_(عبد_الباسط_عبد_الصمد_-_فجر_مصر).mp3"
+  },
+  {
+    "id": "short_chime",
+    "file": "adhan-short.wav",
+    "nameAr": "تنبيه هادئ مختصر",
+    "nameEn": "Gentle Short Notification",
+    "isFajr": false,
+    "sourceName": "Built-in Sakinah Chime"
+  }
+]
