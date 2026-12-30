@@ -171,6 +171,15 @@ export function registerIpcHandlers(deps: IpcDependencies): void {
     });
     const data = schema.parse(raw);
     const settings = repo.getSettings();
+    const activePayload = takeover.getPayload();
+
+    // Enforce Strict Mode server-side as well: disallow emergency exit or snooze while strict mode is active
+    if (
+      activePayload?.strictMode &&
+      (data.action === 'emergency_exit' || data.action === 'snooze' || data.action === 'praying_now')
+    ) {
+      return;
+    }
 
     if (data.action === 'prayed') {
       repo.logPrayer({

@@ -80,6 +80,7 @@ export interface AppSettings {
   hijriOffset: number;
   // Prayer Protection & Takeover
   prayerProtectionEnabled: boolean;
+  strictPrayerMode: boolean;
   protectionDurationMinutes: number; // 5, 10, 15, 20, 30 or custom
   snoozeMinutes: number;
   coverAllDisplays: boolean;
@@ -310,7 +311,9 @@ export interface TakeoverPayload {
   hijriDateAr: string;
   hijriDateEn: string;
   durationMinutes: number;
+  durationSeconds?: number;
   snoozeMinutes: number;
+  strictMode: boolean;
   adhanEnabled: boolean;
   adhanMode: AdhanPlaybackMode;
   adhanAudioUrl: string | null;

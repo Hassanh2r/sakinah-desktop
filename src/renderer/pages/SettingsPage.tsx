@@ -747,6 +747,24 @@ export const SettingsPage: React.FC = () => {
                 : 'Hides performance percentages and streaks throughout the app'
             }
           />
+
+          <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
+            <Toggle
+              checked={settings.strictPrayerMode}
+              onChange={(v) =>
+                void updateSettings({
+                  strictPrayerMode: v,
+                  ...(v ? { prayerProtectionEnabled: true } : {}),
+                })
+              }
+              label={isAr ? '🔒 الوضع الصارم لشاشة الصلاة (Strict Mode)' : '🔒 Strict Prayer Mode'}
+              description={
+                isAr
+                  ? 'عند ظهور شاشة الصلاة والأذان لا يوجد أي خيار للخروج أو التأجيل ولا يمكن إغلاقها حتى ينتهي وقت الصلاة وتضغط «صليت الحمد لله».'
+                  : 'Locks the fullscreen Prayer Takeover with no Exit or Snooze option until the prayer countdown completes and you confirm finishing Salah.'
+              }
+            />
+          </div>
         </Card>
       </div>
     </div>

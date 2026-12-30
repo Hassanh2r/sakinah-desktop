@@ -1,10 +1,10 @@
 import { BrowserWindow, screen } from 'electron';
-import path from 'path';
 import type { TakeoverPayload } from '@shared/types';
 
 export class TakeoverWindowManager {
   private windows: BrowserWindow[] = [];
   private currentPayload: TakeoverPayload | null = null;
+  private allowClose = false;
 
   constructor(
     private readonly preloadPath: string,
@@ -19,8 +19,12 @@ export class TakeoverWindowManager {
   open(payload: TakeoverPayload, coverAllDisplays = false): void {
     this.close();
     this.currentPayload = payload;
+    this.allowClose = false;
 
-    const displays = coverAllDisplays ? screen.getAllDisplays() : [screen.getPrimaryDisplay()];
+    const isStrict = Boolean(payload.strictMode);
+    // In Strict Mode, always cover all connected displays so user cannot switch to another screen
+    const displays =
+      coverAllDisplays || isStrict ? screen.getAllDisplays() : [screen.getPrimaryDisplay()];
 
     for (let i = 0; i < displays.length; i++) {
       const display = displays[i];
@@ -33,12 +37,13 @@ export class TakeoverWindowManager {
         height: display.bounds.height,
         frame: false,
         fullscreen: true,
+        kiosk: isStrict,
         alwaysOnTop: true,
         resizable: false,
         movable: false,
-        minimizable: true, // Never trap user; Task Manager & Windows keys remain accessible
-        closable: true,
-        skipTaskbar: false,
+        minimizable: !isStrict,
+        closable: !isStrict,
+        skipTaskbar: isStrict,
         backgroundColor: '#090D0C',
         show: false,
         webPreferences: {
@@ -50,9 +55,38 @@ export class TakeoverWindowManager {
         },
       });
 
-      // Keep visible above regular apps without disabling Windows security/Task Manager
       win.setAlwaysOnTop(true, 'screen-saver');
       win.setVisibleOnAllWorkspaces(true, { visibleOnFullScreen: true });
+
+      if (isStrict) {
+        // Prevent Alt+F4 / Ctrl+W / Ctrl+Q / Esc / F11 from closing or leaving strict prayer screen
+        win.on('close', (event) => {
+          if (!this.allowClose) {
+            event.preventDefault();
+          }
+        });
+
+        win.on('blur', () => {
+          if (!this.allowClose && !win.isDestroyed()) {
+            win.setAlwaysOnTop(true, 'screen-saver');
+            if (isPrimary) {
+              win.focus();
+            }
+          }
+        });
+
+        win.webContents.on('before-input-event', (event, input) => {
+          const key = input.key.toLowerCase();
+          const isCloseShortcut =
+            (input.alt && key === 'f4') ||
+            (input.control && (key === 'w' || key === 'q')) ||
+            key === 'f11' ||
+            key === 'escape';
+          if (isCloseShortcut && !this.allowClose) {
+            event.preventDefault();
+          }
+        });
+      }
 
       const effectivePayload: TakeoverPayload = isPrimary
         ? payload
@@ -60,7 +94,9 @@ export class TakeoverWindowManager {
 
       win.once('ready-to-show', () => {
         win.show();
-        win.focus();
+        if (isPrimary) {
+          win.focus();
+        }
         win.webContents.send('sakinah:takeover-payload', effectivePayload);
       });
 
@@ -82,14 +118,16 @@ export class TakeoverWindowManager {
   }
 
   close(): void {
+    this.allowClose = true;
     const toClose = [...this.windows];
     this.windows = [];
     this.currentPayload = null;
     for (const w of toClose) {
       if (!w.isDestroyed()) {
+        w.setKiosk(false);
+        w.setClosable(true);
         w.destroy();
       }
     }
   }
 }
-

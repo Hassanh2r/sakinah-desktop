@@ -168,7 +168,11 @@ async function openPrayerTakeover(prayerName: ObligatoryPrayer, isTest = false):
     hijriDateAr: daily.hijriDateAr,
     hijriDateEn: daily.hijriDateEn,
     durationMinutes: settings.protectionDurationMinutes,
+    // In Strict Mode test preview, use 15 seconds so user can verify Strict Mode safely without waiting 10 min
+    durationSeconds:
+      isTest && settings.strictPrayerMode ? 15 : settings.protectionDurationMinutes * 60,
     snoozeMinutes: settings.snoozeMinutes,
+    strictMode: settings.strictPrayerMode,
     adhanEnabled: settings.adhanEnabled && settings.adhanMode !== 'silent',
     adhanMode: settings.adhanMode,
     adhanAudioUrl: audioDataUrl,

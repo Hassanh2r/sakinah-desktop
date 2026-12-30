@@ -99,6 +99,9 @@ describe('Database Persistence, Verified Islamic Content & Arabic RTL Utilities'
   it('handles repeated database close and shutdown queries safely without throwing out-of-memory error', async () => {
     const db = await createSakinahDatabase(null);
     const repo = new SakinahRepository(db);
+    expect(repo.getSettings().strictPrayerMode).toBe(false);
+    repo.updateSettings({ strictPrayerMode: true });
+    expect(repo.getSettings().strictPrayerMode).toBe(true);
     db.close();
     expect(() => db.close()).not.toThrow();
     expect(() => db.save()).not.toThrow();

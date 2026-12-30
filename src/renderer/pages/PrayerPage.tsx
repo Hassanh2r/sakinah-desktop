@@ -221,10 +221,23 @@ export const PrayerPage: React.FC = () => {
             label={isAr ? 'تفعيل شاشة الصلاة بملء الشاشة عند الأذان' : 'Enable Fullscreen Prayer Takeover'}
             description={
               isAr
-                ? 'تغطي الشاشة بواجهة هادئة مؤقتة مع خيار التأجيل والخروج الطارئ الآمن دائماً'
-                : 'Displays a calm fullscreen prayer screen with Snooze & safe Emergency Exit'
+                ? 'تغطي الشاشة بواجهة هادئة مؤقتة عند دخول وقت الصلاة'
+                : 'Displays a calm fullscreen prayer screen when prayer time arrives'
             }
           />
+
+          <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
+            <Toggle
+              checked={settings.strictPrayerMode}
+              onChange={(v) => void updateSettings({ strictPrayerMode: v })}
+              label={isAr ? '🔒 الوضع الصارم (Strict Mode)' : '🔒 Strict Prayer Mode'}
+              description={
+                isAr
+                  ? 'يخفي زر الخروج الطارئ والتأجيل ويمنع إغلاق شاشة الصلاة تماماً حتى ينتهي الوقت وتؤكد إتمامك للصلاة فعلياً (المعاينة تستمر ١٥ ثانية فقط للتجربة).'
+                  : 'Removes Emergency Exit & Snooze and blocks closing the prayer screen until the session finishes and you confirm praying (preview runs 15s for testing).'
+              }
+            />
+          </div>
 
           <Toggle
             checked={settings.coverAllDisplays}

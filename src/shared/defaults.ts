@@ -21,6 +21,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   },
   hijriOffset: 0,
   prayerProtectionEnabled: true,
+  strictPrayerMode: false,
   protectionDurationMinutes: 10,
   snoozeMinutes: 5,
   coverAllDisplays: false,
